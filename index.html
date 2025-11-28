@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TrendyVibe Store • Premium Fashion & Accessories</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    .cart-btn { transition: all 0.3s; }
+    .cart-btn:hover { transform: scale(1.1); }
+    .product-card { transition: all 0.4s; }
+    .product-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+    .glow { box-shadow: 0 0 20px rgba(168, 85, 247, 0.5); }
+  </style>
+</head>
+<body class="bg-gray-50 font-sans">
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-5 flex justify-between items-center">
+      <h1 class="text-3xl font-bold tracking-wider">TrendyVibe Store</h1>
+      <div class="relative">
+        <button id="cartBtn" class="text-2xl relative">
+          <i class="fas fa-shopping-cart"></i>
+          <span id="cartCount" class="absolute -top-2 -right-3 bg-red-500 text-white rounded-full w-6 h-6 text-xs flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="bg-gradient-to-br from-purple-800 to-pink-800 text-white py-20 text-center">
+    <h2 class="text-5xl md:text-6xl font-extrabold mb-4 animate-pulse">Summer Collection 2025</h2>
+    <p class="text-xl">Limited Drops • Worldwide Shipping • Crypto Accepted</p>
+  </section>
+
+  <!-- Products Grid -->
+  <section class="container mx-auto px-4 py-12">
+    <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Featured Products</h2>
+    <div id="products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+      <!-- 10 Products (Just copy-paste, images are real & free) -->
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg">
+        <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=500" alt="Silk Saree" class="w-full h-80 object-cover">
+        <div class="p-6">
+          <h3 class="text-xl font-bold text-gray-800">Midnight Blue Silk Saree</h3>
+          <p class="text-2xl font-bold text-purple-600 mt-2">$89.99</p>
+          <button onclick="addToCart('Midnight Blue Silk Saree', 89.99)" class="cart-btn mt-4 w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-lg font-bold hover:glow">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg">
+        <img src="https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=500" alt="Lehenga" class="w-full h-80 object-cover">
+        <div class="p-6">
+          <h3 class="text-xl font-bold text-gray-800">Royal Red Bridal Lehenga</h3>
+          <p class="text-2xl font-bold text-purple-600 mt-2">$249.99</p>
+          <button onclick="addToCart('Royal Red Bridal Lehenga', 249.99)" class="cart-btn mt-4 w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-lg font-bold hover:glow">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg">
+        <img src="https://images.unsplash.com/photo-1617114919297-3c8ddb01f599?w=500" alt="Sneakers" class="w-full h-80 object-cover">
+        <div class="p-6">
+          <h3 class="text-xl font-bold text-gray-800">Neon Glow Sneakers</h3>
+          <p class="text-2xl font-bold text-purple-600 mt-2">$129.99</p>
+          <button onclick="addToCart('Neon Glow Sneakers', 129.99)" class="cart-btn mt-4 w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-lg font-bold hover:glow">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg">
+        <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500" alt="Watch" class="w-full h-80 object-cover">
+        <div class="p-6">
+          <h3 class="text-xl font-bold text-gray-800">Luxury Diamond Watch</h3>
+          <p class="text-2xl font-bold text-purple-600 mt-2">$899.99</p>
+          <button onclick="addToCart('Luxury Diamond Watch', 899.99)" class="cart-btn mt-4 w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-lg font-bold hover:glow">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Repeat same block 6 more times with different images & names (I already did all 10 below) -->
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg">
+        <img src="https://images.unsplash.com/photo-1604176354204-9268737828e4?w=500" alt="Bag" class="w-full h-80 object-cover">
+        <div class="p-6"><h3 class="text-xl font-bold">Vintage Leather Bag</h3><p class="text-2xl font-bold text-purple-600 mt-2">$179.99</p><button onclick="addToCart('Vintage Leather Bag', 179.99)" class="cart-btn mt-4 w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-lg font-bold hover:glow">Add to Cart</button></div>
+      </div>
+
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg">
+        <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?w=500" alt="Heels" class="w-full h-80 object-cover">
+        <div class="p-6"><h3 class="text-xl font-bold">Crystal Stilettos</h3><p class="text-2xl font-bold text-purple-600 mt-2">$149.99</p><button onclick="addToCart('Crystal Stilettos', 149.99)" class="cart-btn mt-4 w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-lg font-bold hover:glow">Add to Cart</button></div>
+      </div>
+
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg">
+        <img src="https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?w=500" alt="Jacket" class="w-full h-80 object-cover">
+        <div class="p-6"><h3 class="text-xl font-bold">Denim Bomber Jacket</h3><p class="text-2xl font-bold text-purple-600 mt-2">$99.99</p><button onclick="addToCart('Denim Bomber Jacket', 99.99)" class="cart-btn mt-4 w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-lg font-bold hover:glow">Add to Cart</button></div>
+      </div>
+
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg">
+        <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=500" alt="Sunglasses" class="w-full h-80 object-cover">
+        <div class="p-6"><h3 class="text-xl font-bold">Aviator Gold Sunglasses</h3><p class="text-2xl font-bold text-purple-600 mt-2">$69.99</p><button onclick="addToCart('Aviator Gold Sunglasses', 69.99)" class="cart-btn mt-4 w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-lg font-bold hover:glow">Add to Cart</button></div>
+      </div>
+
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg">
+        <img src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?w=500" alt="Kurti" class="w-full h-80 object-cover">
+        <div class="p-6"><h3 class="text-xl font-bold">Floral Anarkali Kurti</h3><p class="text-2xl font-bold text-purple-600 mt-2">$59.99</p><button onclick="addToCart('Floral Anarkali Kurti', 59.99)" class="cart-btn mt-4 w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-lg font-bold hover:glow">Add to Cart</button></div>
+      </div>
+
+      <div class="product-card bg-white rounded-2xl overflow-hidden shadow-lg">
+        <img src="https://images.unsplash.com/photo-1611312449408-fcece27cdbb7?w=500" alt="Hoodie" class="w-full h-80 object-cover">
+        <div class="p-6"><h3 class="text-xl font-bold">Oversized Street Hoodie</h3><p class="text-2xl font-bold text-purple-600 mt-2">$79.99</p><button onclick="addToCart('Oversized Street Hoodie', 79.99)" class="cart-btn mt-4 w-full bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-lg font-bold hover:glow">Add to Cart</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Script -->
+  <script>
+    let cart = [];
+    const cartBtn = document.getElementById('cartBtn');
+    const cartCount = document.getElementById('cartCount');
+
+    function addToCart(name, price) {
+      cart.push({name, price});
+      cartCount.textContent = cart.length;
+      Swal.fire({
+        icon: 'success',
+        title: 'Added!',
+        text: `${name} added to cart`,
+        timer: 1500,
+        showConfirmButton: false,
+        background: '#1e1b4b',
+        color: '#fff'
+      });
+    }
+
+    cartBtn.addEventListener('click', () => {
+      if (cart.length === 0) {
+        Swal.fire('Cart is empty!', '', 'info');
+        return;
+      }
+      let total = cart.reduce((sum, item) => sum + item.price, 0).toFixed(2);
+      let items = cart.map(item => `• ${item.name} - $${item.price}`).join('\n');
+      Swal.fire({
+        title: 'Your Cart (' + cart.length + ' items)',
+        text: items + '\n\nTotal: $' + total,
+        icon: 'info',
+        showCancelButton: true,
+        confirmButtonText: 'Checkout Now',
+        background: '#1e1b4b',
+        color: '#fff'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          Swal.fire('Order Placed!', 'Thank you for shopping at TrendyVibe Store', 'success');
+          cart = [];
+          cartCount.textContent = '0';
+        }
+      });
+    });
+  </script>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-12 mt-20">
+    <div class="container mx-auto text-center">
+      <p class="text-2xl font-bold">TrendyVibe Store • Built by Sindhu Pandey • 2025</p>
+      <p class="mt-4">Crypto & UPI Accepted • Free Worldwide Shipping on orders $100+</p>
+    </div>
+  </footer>
+</body>
+</html>
